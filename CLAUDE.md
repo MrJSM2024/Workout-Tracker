@@ -80,7 +80,35 @@ Live URL: https://mrjsm2024.github.io/Workout-Tracker/ (capital W and T: Pages p
   Plan patterns are simulated at the current step. Plan folds sleep, tremor and other-med scenarios under "More situations".
 - Check-ins appear in History, the copied log, and the Widening card (last 14 days).
 
-## Rules logic (v3 from Nov 1, 2026, from the owner's medical research thread; in `planFor()`, `checks()`, `warningSigns()`)
+## Phase plan (from Dec 11, 2026; owner's "PHASE-BASED TAPER (FINAL)" spec; replaces every earlier stabilization spec)
+- `PHASES_FROM` = 2026-12-11. From then `planFor()` -> `phasePlan()` and `checks()` -> `phaseChecks()`; earlier days keep the
+  legacy engine below. `settings.intervals` stays as legacy, read-only data; intervals with `auto: true` never take effect
+  (`intervalOn()`/`stepPlan()` skip them; the Settings step select is disabled).
+- `S.phases`: records {id, kind main|half|monitor, name, cycle, doseDays, length, maxGap, earliest, status, start, end, extra,
+  travel, decisions[]}, seeded once in `migrate()` from `PHASE_TABLE` (phase 0 Stabilization active from Dec 11, the rest
+  proposed). Every dose is 0.125 ("Quarter tablet"). Day in cycle = ((date - actual start) mod cycle) + 1 (`phaseDay()`).
+- Nothing advances on its own. At the end a phase is held (pattern repeats) and Today shows the review card (`reviewDue()`).
+  Only `decide()` changes phases, on a review button, with Undo: start next (start date defaults to the day after the
+  phase end), Hold 14 more days (`extra`), Hold for travel (`travel`, no end), Stop (phases 6 and 7 -> "Off · monitoring",
+  28 days, daily check-in, review at the end). After any hold, starting the next phase offers the half step (`HALF_STEPS`
+  H1-H4, inserted before the target phase); after one half step, the normal next phase. Later earliest dates shift
+  (`projectedStarts()`). Dates are labelled "earliest", never "due".
+- SOS = 0.25 replacing the day's tablet; tablet + SOS = 0.375 warns. Missed dose: late the same day only. Warnings never
+  block (`phaseWarnings()`, `phaseChecks()`): day total above 0.25; two dose-free days in a row in 0-4 and H1-H3
+  (`NO_TWO_SKIPS`); gap longer than the phase's maxGap; more than 1 SOS in a phase (hold recommended); two holds in a
+  row (contact prescriber). Milestone banners (`milestones()`): Dec 15-18, Dec 17, Dec 24, end of phase 4 and 6.
+- Symptom tracker `S.tracker[date] = {morning|midday|evening: {activation, vibration, tingling, tinnitus, breathing, chest,
+  neck, pelvic, sleep (0-10), note, done, at}, doseTime}` (`TRACK`, `SLOTS`). Dec 11 needs all three, later days the
+  morning one (`slotRequired()`). Card on Today, also from the day sheet (`openTracker()`). Dose time auto-fills from the log.
+- Review (`openReview()`, `phaseStats()`): a sparkline per symptom (day average of the check-ins), first vs last week,
+  dose days vs skip days (actual intake), SOS count, decisions with notes.
+- Data flags `S.flags` (`FLAG_SEEDS`, seeded once): Nov 20 duplicate, Nov 28 total 0.5, Oct 9 other medication (text built from the entry note, so no medication name sits in the code), Oct 12 and Oct 26
+  reason. Actions: Mark duplicate (2+ entries), Exclude from totals, Confirm, Undo; reason flags also Edit reason. Entries
+  are never changed: `isExcluded()` drops them from `dayInfo().total` and every total. Editing a reason keeps `origReason`.
+- `load()` keeps an untouched copy of pre-phase data in localStorage `doselog.v1.before-phases`.
+- Test: the Dec 10 backup gives 7/14/21/28-day totals 1 / 2 / 2.75 / 3 mg (`windowTotal()`), ending Dec 10.
+
+## Legacy rules (v3, Nov 1 to Dec 10, 2026; in `planCore()`, legacy `checks()`, `warningSigns()`)
 - The rules apply only from the plan start date (`inPlan()`, `planDay()`). Days before it (owner's earlier routine,
   Jul 10 to Sep 29) are kept for charts and totals, but the plan engine and warning signs ignore them.
 - Day: a dose before 6 AM, or marked "haven't slept yet", belongs to the previous day.

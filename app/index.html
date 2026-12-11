@@ -406,6 +406,57 @@
   .ov { flex: 1; padding: 9px 6px; border-radius: 999px; border: 1.5px solid var(--line); background: none; color: var(--text); font: inherit; font-size: 13px; font-weight: 700; }
   .ov.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .ov.rough.sel { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  /* phase plan */
+  .ppill { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .ppill.active { background: var(--accent); color: var(--on-accent); }
+  .ppill.held { background: var(--warn-soft); color: var(--warn); }
+  .ppill.proposed { border: 1.5px dashed var(--faint); color: var(--muted); }
+  .ppill.scheduled { border: 1.5px solid var(--accent); color: var(--accent); }
+  .ppill.completed { background: var(--raised); color: var(--muted); }
+  .card.phase.active { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+  .card.phase.held { box-shadow: 0 0 0 2px var(--warn), var(--shadow); }
+  .card.phase.proposed { background: transparent; box-shadow: none; border: 1.5px dashed var(--line); }
+  .card.phase.proposed .pc { opacity: .7; }
+  .card.phase.completed { opacity: .75; }
+  .phase-now .m-head, .tracker .m-head, .card.phase .m-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .avgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .avgs > span:first-child { grid-column: 1 / -1; font-weight: 800; text-transform: uppercase; font-size: 11px; letter-spacing: .07em; }
+  .avgs b { display: block; color: var(--text); font-size: 18px; letter-spacing: -.01em; }
+  .avgs small { display: block; }
+  .milestone { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 16px;
+    background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 10px; }
+  .milestone button { border: 0; background: var(--accent); color: var(--on-accent); border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 13px; flex: none; }
+  .review-due { box-shadow: 0 0 0 2px var(--warn), var(--shadow); }
+  .tslots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+  .tslot { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--raised); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; }
+  .tslot small { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .tslot.req small { color: var(--warn); }
+  .tslot.done small { color: var(--accent); }
+  .tslot.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .trow { margin-top: 12px; }
+  .tlab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 600; }
+  .tlab small { color: var(--muted); font-weight: 600; }
+  .tlab b { font-size: 16px; min-width: 22px; text-align: right; }
+  .tscale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; margin-top: 6px; }
+  .tscale button { height: 36px; border: 0; border-radius: 8px; background: var(--raised); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; padding: 0; min-width: 0; }
+  .tscale button.sel { background: var(--accent); color: var(--on-accent); }
+  .tsum { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tsum span { background: var(--raised); border-radius: 999px; padding: 5px 10px; font-size: 13px; color: var(--muted); }
+  .tsum b { color: var(--text); }
+  .srow { margin-top: 10px; }
+  .spark { width: 100%; height: auto; display: block; margin-top: 4px; }
+  .tblwrap { overflow-x: auto; }
+  table.rv { font-size: 12px; }
+  .rv-holds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .flag { border-radius: 14px; padding: 10px 12px; margin-top: 10px; background: var(--warn-soft); color: var(--warn); }
+  .flag.confirmed, .flag.duplicate, .flag.excluded { background: var(--raised); color: var(--muted); }
+  .flag .entry { color: inherit; }
+  .flag-t { font-weight: 700; font-size: 14px; color: var(--text); }
+  .flag-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .flag-actions button { border: 1.5px solid var(--line); background: var(--card); color: var(--text); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 13px; font-weight: 700; }
+  .flagtag { font-size: 12px; font-weight: 700; color: var(--warn); margin-bottom: 4px; }
+  .flagtag.confirmed, .flagtag.duplicate, .flagtag.excluded { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -439,7 +490,7 @@ const REASONS = {
   other: 'Other',
 };
 const FEELINGS = { ok: 'OK', some: 'Some symptoms', rough: 'Rough' };
-const APP_VERSION = '2026-11-01b';
+const APP_VERSION = '2026-12-10a';
 const PRESETS = {
   sos:      { label: '0.25', sub: 'SOS, acute stress', dose: 0.25, reason: 'sos' },
   off:      { label: '0 mg', sub: 'Off day', dose: 0, reason: 'off' },
@@ -494,6 +545,468 @@ const ICON = {
   checkAnim: '<svg class="tcheck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
   check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
 };
+// ---------- phase plan (from Dec 11, 2026) ----------
+// Replaces the interval schedule from PHASES_FROM. settings.intervals stays in the data as legacy, read-only.
+// A phase never advances on its own: when it ends, its pattern keeps repeating (held) until the owner decides on its review.
+const PHASES_FROM = '2026-12-11';
+const QUARTER = 0.125;
+const range1 = n => Array.from({ length: n }, (_, i) => i + 1);
+// id, name, cycle length, dose days in the cycle, phase length, longest allowed gap, earliest start
+const PHASE_TABLE = [
+  ['0', 'Stabilization', 1, [1], 14, 0, '2026-12-11'],
+  ['1', 'Phase 1', 7, [1, 2, 3, 4, 5, 6], 14, 1, '2026-12-25'],
+  ['2', 'Phase 2', 7, [1, 2, 3, 5, 6], 14, 1, '2027-01-08'],
+  ['3', 'Phase 3', 7, [1, 2, 4, 6], 14, 1, '2027-01-22'],
+  ['4', 'Phase 4', 2, [1], 14, 1, '2027-02-05'],
+  ['5', 'Phase 5', 7, [1, 3, 5], 21, 2, '2027-02-19'],
+  ['6', 'Phase 6', 7, [1, 4], 21, 3, '2027-03-12'],
+  ['7', 'Phase 7 (optional)', 5, [1], 21, 4, '2027-04-02'],
+];
+// Half steps (brake rule), keyed by the phase being left. Offered instead of the next phase after a hold.
+const HALF_STEPS = {
+  '0': ['H1', 'Half step H1', 14, range1(13), 14, 1],
+  '1': ['H2', 'Half step H2', 14, range1(14).filter(d => ![5, 10, 14].includes(d)), 14, 1],
+  '2': ['H3', 'Half step H3', 14, range1(14).filter(d => ![3, 6, 9, 12, 14].includes(d)), 14, 1],
+  '5': ['H4', 'Half step H4', 14, [1, 3, 6, 9, 12], 21, 2],
+};
+const NO_TWO_SKIPS = ['0', '1', '2', '3', '4', 'H1', 'H2', 'H3'];
+const HOLD_ACTIONS = ['hold14', 'travel'];
+const ACTION_NAME = { next: 'Started the next phase', half: 'Started the half step', hold14: 'Hold 14 more days', travel: 'Hold for travel', stop: 'Stop', finish: 'Monitoring review done' };
+const mkPhase = ([id, name, cycle, doseDays, length, maxGap, earliest], kind = 'main') =>
+  ({ id, kind, name, cycle, doseDays, length, maxGap, earliest: earliest || null, status: 'proposed', start: null, end: null, extra: 0, travel: false, decisions: [] });
+const seedPhases = () => {
+  const ps = PHASE_TABLE.map(r => mkPhase(r));
+  ps[0].status = 'active'; ps[0].start = PHASES_FROM;
+  return ps;
+};
+const phaseEra = d => Array.isArray(S.phases) && S.phases.length > 0 && d >= PHASES_FROM;
+const startedPhases = () => S.phases.filter(p => p.start).sort((a, b) => a.start.localeCompare(b.start));
+function recordOn(date) { let r = null; for (const p of startedPhases()) if (p.start <= date) r = p; return r; }
+const phaseLen = p => p.length + (p.extra || 0);
+const phaseEnd = p => p.travel || !p.start ? null : addDays(p.start, phaseLen(p) - 1);
+const avgOf = p => QUARTER * p.doseDays.length / p.cycle; // planned mg per day
+const gapName = n => n === 0 ? 'none' : `${n} day${n > 1 ? 's' : ''}`;
+const pct = x => `${Math.round(x * 100)}%`;
+function prevOf(p) {
+  const i = S.phases.indexOf(p);
+  for (let k = i - 1; k >= 0; k--) if (S.phases[k].kind !== 'monitor') return S.phases[k];
+  return null;
+}
+// Where `date` sits: the phase that covers it, day X of N and day in cycle. Day in cycle counts from the actual start.
+function phaseDay(date) {
+  if (!phaseEra(date)) return null;
+  const rec = recordOn(date); if (!rec) return null;
+  const day = diffDays(rec.start, date) + 1, N = rec.travel ? null : phaseLen(rec);
+  const cd = (day - 1) % rec.cycle + 1;
+  return { rec, day, N, cd, dose: rec.doseDays.includes(cd), over: N !== null && day > N, last: N !== null && day === N };
+}
+function nextDoseAfter(date, max = 60) {
+  for (let i = 1; i <= max; i++) { const d = addDays(date, i), pd = phaseDay(d); if (pd && pd.dose) return d; }
+  return null;
+}
+// proposed · scheduled (starts later) · active · held (ended or on hold; the pattern repeats) · completed
+function statusOf(p, today) {
+  if (!p.start) return 'proposed';
+  if (p.status === 'completed') return 'completed';
+  if (p.start > today) return 'scheduled';
+  if (p.kind === 'monitor') return 'active';
+  if (p.travel || p.status === 'held') return 'held';
+  return today > phaseEnd(p) ? 'held' : 'active';
+}
+const STATUS_LABEL = { proposed: 'Proposed', scheduled: 'Starts soon', active: 'Active', held: 'Held', completed: 'Completed' };
+const nextScheduled = today => S.phases.find(p => p.start && p.start > today);
+function reviewDue(today) {
+  const rec = recordOn(today);
+  if (!rec || !phaseEra(today) || rec.status === 'completed' || rec.travel || nextScheduled(today)) return null;
+  const end = phaseEnd(rec);
+  return end && today >= end ? rec : null;
+}
+const twoHolds = p => { const a = p.decisions.map(d => d.action); return a.length >= 2 && HOLD_ACTIONS.includes(a[a.length - 1]) && HOLD_ACTIONS.includes(a[a.length - 2]); };
+function sosCount(p, today) {
+  const until = p.status === 'completed' && p.end ? p.end : today;
+  return S.entries.filter(e => e.reason === 'sos' && e.dose > 0 && !isExcluded(e) && e.date >= p.start && e.date <= until).length;
+}
+// What starting the next phase means for `rec`: the next phase, or its half step if this phase was held.
+function nextChoice(rec) {
+  if (!rec || rec.kind === 'monitor') return null;
+  if (rec.kind === 'half') return { primary: S.phases.find(p => p.kind === 'main' && p.id === rec.to) };
+  const next = S.phases.find(p => p.kind === 'main' && +p.id === +rec.id + 1);
+  if (!next) return null;
+  const h = HALF_STEPS[rec.id], held = rec.decisions.some(d => HOLD_ACTIONS.includes(d.action));
+  if (held && h && !S.phases.some(p => p.id === h[0] && p.start)) return { primary: { half: h, from: rec.id, to: next.id, name: h[1] }, alt: next };
+  return { primary: next };
+}
+// Earliest start for each proposed phase: the table date, or later when holds push the current phase's end back.
+function projectedStarts(today) {
+  const out = {}, cur = recordOn(today) || S.phases[0];
+  let cursor = cur.start ? phaseEnd(cur) : null;
+  if (cursor && cursor < addDays(today, -1)) cursor = addDays(today, -1);
+  const ch = nextChoice(cur);
+  if (cursor && ch && ch.primary.half) cursor = addDays(cursor, ch.primary.half[4]);
+  for (const p of S.phases.slice(S.phases.indexOf(cur) + 1)) {
+    if (p.start || p.kind !== 'main') continue;
+    const chained = cursor ? addDays(cursor, 1) : null;
+    const date = chained && chained > p.earliest ? chained : p.earliest;
+    out[p.id] = { date, shifted: date !== p.earliest };
+    cursor = cursor ? addDays(date, phaseLen(p) - 1) : null;
+  }
+  return out;
+}
+function phaseWarnings(today) {
+  const pd = phaseDay(today); if (!pd) return [];
+  const rec = pd.rec, w = [], ti = dayInfo(today);
+  if (ti.total > 0.25 + EPS) w.push({ cls: 'bad', t: `Today's total is ${mg(ti.total)}: above 0.25.` });
+  if (rec.kind !== 'monitor') {
+    const end = ti.entries.length && ti.total < EPS ? today : addDays(today, -1);
+    let run = 0;
+    for (let d = end; d >= rec.start && dayInfo(d).total < EPS && run < 60; d = addDays(d, -1)) run++;
+    if (run >= 2 && NO_TWO_SKIPS.includes(rec.id)) w.push({ cls: 'warn', t: `${run} dose-free days in a row. ${rec.name} should never have two in a row (longest allowed gap: ${gapName(rec.maxGap)}).` });
+    else if (run > rec.maxGap) w.push({ cls: 'warn', t: `${run} dose-free day${run > 1 ? 's' : ''} in a row: longer than the longest allowed gap in ${rec.name} (${gapName(rec.maxGap)}).` });
+    const sos = sosCount(rec, today);
+    if (sos > 1) w.push({ cls: 'warn', t: `${sos} SOS doses in ${rec.name}: hold recommended, don't advance.` });
+    if (twoHolds(rec)) w.push({ cls: 'bad', t: `Two holds in a row on ${rec.name}: contact your prescriber.` });
+  }
+  const other = dayInfo(addDays(today, -1)).entries.filter(e => e.reason === 'othermed');
+  if (other.length) w.push({ cls: 'info', t: `Yesterday: ${other.map(e => e.note).join(', ')} (other medication, not counted).` });
+  return w;
+}
+function phasePlan(date) {
+  const pd = phaseDay(date), today = logicalToday();
+  if (!pd) return { kind: 'before', head: '—', text: 'No phase has started.', notes: [] };
+  const r = pd.rec, notes = date === today ? phaseWarnings(date) : [];
+  if (r.kind === 'monitor') return { kind: 'off', head: 'No dose', text: `Off · monitoring · Day ${pd.day} of ${pd.N}`, notes, phase: pd };
+  const nx = nextDoseAfter(date);
+  const dayTxt = `${r.name} · Day ${pd.day}${r.travel ? ' · held for travel' : pd.over ? ` · held, review due (${pd.N}-day phase)` : pd.N ? ' of ' + pd.N : ''}`;
+  return { kind: pd.dose ? 'due' : 'off', head: pd.dose ? 'Quarter tablet' : 'Skip day', text: `${dayTxt}${nx ? ` · Next dose: ${fmt(nx)}` : ''}`, notes, phase: pd };
+}
+// Warnings (never blocking) for logging `extra` mg with `reason` on a phase-era date.
+function phaseChecks(date, extra, reason) {
+  const cur = dayInfo(date), total = cur.total + extra, pd = phaseDay(date), w = [];
+  const sosToo = reason === 'sos' || cur.entries.some(e => e.reason === 'sos' && !isExcluded(e));
+  if (total > 0.25 + EPS) w.push(sosToo && cur.total > EPS ? `A quarter tablet and an SOS on the same day make ${mg(total)}. SOS (0.25) replaces that day's quarter tablet.` : `Day total ${mg(total)}: above 0.25.`);
+  if (reason === 'late' && date !== logicalToday()) w.push('A missed dose can be logged late the same day only. Never double up on another day.');
+  if (pd && extra > 0 && reason !== 'sos' && !pd.dose) w.push(pd.rec.kind === 'monitor' ? 'Off · monitoring: no planned doses.' : `The plan says skip day (${pd.rec.name}, day ${pd.day}).`);
+  if (extra > 0 && reason !== 'sos' && cur.entries.some(e => e.dose > 0 && e.reason !== 'sos' && !isExcluded(e))) w.push('A quarter tablet is already logged for this day. Never double up.');
+  return w;
+}
+// 3 days back (what happened), today, 3 days ahead (the phase pattern; projected, never saved).
+function phaseChain(today) {
+  const chips = [];
+  for (let i = -3; i <= 3; i++) {
+    const d = addDays(today, i), di = dayInfo(d), pd = phaseDay(d);
+    const cap = d === today ? 'Today' : parse(d).toLocaleDateString(undefined, { weekday: 'short' });
+    let c;
+    if (di.entries.length) c = { dose: di.total, note: di.entries.some(e => e.reason === 'othermed') };
+    else if (d < today) c = { unlogged: true };
+    else c = { dose: pd && pd.dose ? QUARTER : 0, planned: true };
+    chips.push({ ...c, date: d, cap, today: d === today });
+  }
+  return chips;
+}
+// One cycle of a phase's pattern, for the Plan tab.
+const cycleChips = p => p.doseDays.length === p.cycle ? [{ dose: QUARTER, cap: 'every day' }]
+  : range1(p.cycle).map(d => ({ dose: p.doseDays.includes(d) ? QUARTER : 0, cap: `day ${d}` }));
+// Actual mg over the n days ending `end` (flags respected).
+function windowTotal(end, n) { let t = 0; for (let i = 0; i < n; i++) t += dayInfo(addDays(end, -i)).total; return t; }
+function milestones(today) {
+  if (!phaseEra(today)) return [];
+  const out = [], rec = recordOn(today);
+  if (today >= '2026-12-15' && today <= '2026-12-18') out.push({ t: 'Days 5–8: is relief consistent as levels settle?' });
+  if (today === '2026-12-17') out.push({ t: '7-day review', review: true });
+  if (today === '2026-12-24') out.push({ t: '14-day review', review: true });
+  const atEnd = id => rec && rec.kind === 'main' && rec.id === id && rec.status !== 'completed' && phaseEnd(rec) && today >= phaseEnd(rec);
+  if (atEnd('4')) out.push({ t: 'Prescriber check-in before going below every other day', review: true });
+  if (atEnd('6')) out.push({ t: 'Stop review', review: true });
+  return out;
+}
+
+// Apply a review decision. Phases only ever change here, on the owner's tap (with Undo).
+function decide(rec, action, { note = '', start } = {}) {
+  const before = JSON.stringify(S.phases), today = logicalToday();
+  rec.decisions.push({ date: today, action, note: note.trim(), at: new Date().toISOString() });
+  if (action === 'hold14') {
+    const cur = phaseEnd(rec), yest = addDays(today, -1);
+    const base = !cur || cur < yest ? yest : cur;
+    rec.extra = diffDays(rec.start, addDays(base, 14)) + 1 - rec.length;
+    rec.travel = false; rec.status = 'held';
+  } else if (action === 'travel') {
+    rec.travel = true; rec.status = 'held';
+  } else if (action === 'next' || action === 'half' || action === 'stop') {
+    rec.status = 'completed'; rec.end = addDays(start, -1); rec.travel = false;
+    if (action === 'stop') {
+      S.phases.push({ ...mkPhase(['off', 'Off · monitoring', 1, [], 28, 0, null], 'monitor'), status: 'active', start });
+    } else if (action === 'half') {
+      const h = HALF_STEPS[rec.id];
+      const half = { ...mkPhase([h[0], h[1], h[2], h[3], h[4], h[5], null], 'half'), from: rec.id, to: String(+rec.id + 1), status: 'active', start };
+      S.phases.splice(S.phases.findIndex(p => p.kind === 'main' && p.id === half.to), 0, half);
+    } else {
+      const ch = nextChoice(rec);
+      const nx = ch && (ch.primary.half ? ch.alt : ch.primary);
+      if (nx) { nx.status = 'active'; nx.start = start; }
+    }
+  } else if (action === 'finish') {
+    rec.status = 'completed'; rec.end = today;
+  }
+  save(); render(); buzz();
+  showToast(ACTION_NAME[action] || 'Saved', () => { S.phases = JSON.parse(before); save(); render(); });
+}
+
+// ---------- symptom tracker (0 to 10) ----------
+const TRACK = [['activation', 'Physiological activation'], ['vibration', 'Internal vibration / trembling'], ['tingling', 'Tingling / electrical sensations'],
+  ['tinnitus', 'Tinnitus'], ['breathing', 'Breathing difficulty'], ['chest', 'Chest tightness'], ['neck', 'Neck / muscular tension'], ['pelvic', 'Pelvic floor tension']];
+const SLEEP_Q = ['sleep', 'Sleep quality'];
+const ALL_SCALES = [...TRACK, SLEEP_Q];
+const SLOTS = [['morning', 'Morning', 'before the dose'], ['midday', 'Midday', ''], ['evening', 'Evening', '']];
+const trackDay = d => (S.tracker && S.tracker[d]) || {};
+function setTrack(d, slot, patch) {
+  if (!S.tracker) S.tracker = {};
+  const day = S.tracker[d] || (S.tracker[d] = {});
+  if (slot === null) Object.assign(day, patch);
+  else { const cur = day[slot] || {}; day[slot] = { ...cur, ...patch, at: cur.at || new Date().toISOString() }; }
+  save();
+}
+// Dec 11: three check-ins. From Dec 12: the morning one (before the dose); midday and evening optional.
+const slotRequired = (d, slot) => phaseEra(d) && (slot === 'morning' || d === PHASES_FROM);
+function autoDoseTime(d) {
+  const e = dayInfo(d).entries.find(x => x.dose > 0 && x.reason !== 'backfill' && !isNaN(new Date(x.at)));
+  if (!e) return '';
+  const t = new Date(e.at); return `${pad(t.getHours())}:${pad(t.getMinutes())}`;
+}
+const scored = s => s ? ALL_SCALES.filter(([k]) => typeof s[k] === 'number').length : 0;
+// A day's score for one scale: the mean of the check-ins that day.
+function dayScore(d, k) {
+  const vs = SLOTS.map(([s]) => trackDay(d)[s]).filter(x => x && typeof x[k] === 'number').map(x => x[k]);
+  return vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null;
+}
+function trackSummary(d) {
+  const day = trackDay(d);
+  return SLOTS.filter(([s]) => day[s] && scored(day[s])).map(([s, l]) => `${l}: ${ALL_SCALES.filter(([k]) => typeof day[s][k] === 'number').map(([k, lab]) => `${lab.split(' /')[0]} ${day[s][k]}`).join(', ')}${day[s].note ? ` ("${day[s].note}")` : ''}`).join(' | ');
+}
+let trackSlot = null, trackEdit = false;
+function trackerHtml(d) {
+  const day = trackDay(d);
+  const slot = trackSlot || SLOTS.map(s => s[0]).find(k => slotRequired(d, k) && !(day[k] && day[k].done)) || 'morning';
+  const s = day[slot] || {}, open = !s.done || trackEdit;
+  const tabs = SLOTS.map(([k, l]) => {
+    const st = day[k] && day[k].done ? 'done' : slotRequired(d, k) ? 'req' : 'opt';
+    return `<button class="tslot ${k === slot ? 'sel' : ''} ${st}" data-tslot="${k}">${l}<small>${st === 'done' ? '✓ done' : st === 'req' ? 'needed' : 'optional'}</small></button>`;
+  }).join('');
+  const row = ([k, label]) => `<div class="trow"><div class="tlab"><span>${label}${k === 'sleep' ? ' <small>(10 = best)</small>' : ''}</span><b>${typeof s[k] === 'number' ? s[k] : '–'}</b></div>
+    <div class="tscale">${range1(11).map(n => n - 1).map(n => `<button class="${s[k] === n ? 'sel' : ''}" data-trk="${k}" data-v="${n}" aria-label="${label} ${n}">${n}</button>`).join('')}</div></div>`;
+  const body = open ? `
+    <div class="entry" style="margin-top:8px">0 = none, 10 = worst${SLOTS.find(x => x[0] === slot)[2] ? ` · ${SLOTS.find(x => x[0] === slot)[2]}` : ''}</div>
+    ${ALL_SCALES.map(row).join('')}
+    <label class="f">Dose time (from your log; you can change it)<input id="trk-time" type="time" value="${esc(day.doseTime || autoDoseTime(d))}"></label>
+    <label class="f">Note (optional)<input id="trk-note" value="${esc(s.note || '')}" placeholder="Anything to add?"></label>
+    <button class="primary" id="trk-done">${s.done ? 'Done' : `Save ${SLOTS.find(x => x[0] === slot)[1].toLowerCase()} check-in`}</button>`
+    : `<div class="tsum">${ALL_SCALES.filter(([k]) => typeof s[k] === 'number').map(([k, l]) => `<span><b>${s[k]}</b> ${esc(l.split(' /')[0])}</span>`).join('')}</div>
+    ${s.note ? `<div class="entry">“${esc(s.note)}”</div>` : ''}
+    <button class="secondary wide" id="trk-edit" style="margin-top:10px">Edit ${SLOTS.find(x => x[0] === slot)[1].toLowerCase()} check-in</button>`;
+  return `<div class="m-head"><div class="card-title">Symptom check-in</div><span>${scored(s)} of ${ALL_SCALES.length} scored</span></div>
+    <div class="tslots">${tabs}</div>${body}`;
+}
+function bindTracker(root, d, redraw) {
+  root.querySelectorAll('[data-tslot]').forEach(b => b.onclick = () => { trackSlot = b.dataset.tslot; trackEdit = false; redraw(); });
+  const slotNow = () => { const sel = root.querySelector('.tslot.sel'); return sel ? sel.dataset.tslot : 'morning'; };
+  root.querySelectorAll('[data-trk]').forEach(b => b.onclick = () => {
+    const k = b.dataset.trk, v = +b.dataset.v, cur = trackDay(d)[slotNow()] || {};
+    trackSlot = slotNow(); trackEdit = !!cur.done;
+    setTrack(d, trackSlot, { [k]: cur[k] === v ? null : v }); buzz(6); redraw();
+  });
+  const tm = root.querySelector('#trk-time'); if (tm) tm.onchange = () => setTrack(d, null, { doseTime: tm.value });
+  const nt = root.querySelector('#trk-note');
+  if (nt) { let t = null; nt.oninput = () => { clearTimeout(t); t = setTimeout(() => setTrack(d, slotNow(), { note: nt.value.trim() }), 350); }; nt.onblur = () => { clearTimeout(t); setTrack(d, slotNow(), { note: nt.value.trim() }); }; }
+  const dn = root.querySelector('#trk-done');
+  if (dn) dn.onclick = () => {
+    const slot = slotNow(); if (nt) setTrack(d, slot, { note: nt.value.trim() });
+    setTrack(d, slot, { done: true }); trackSlot = null; trackEdit = false; buzz(); redraw();
+    showToast(`${SLOTS.find(x => x[0] === slot)[1]} check-in saved`);
+  };
+  const ed = root.querySelector('#trk-edit'); if (ed) ed.onclick = () => { trackSlot = slotNow(); trackEdit = true; redraw(); };
+}
+function openTracker(d) {
+  trackSlot = null; trackEdit = false;
+  const sh = makeSheet('', { onClose: () => { trackSlot = null; trackEdit = false; render(); } });
+  const draw = () => { if (!sh.open) return; sh.set(`<div class="sheet-title">${fmt(d)}</div>${trackerHtml(d)}`); bindTracker(sh.el, d, draw); };
+  draw();
+}
+
+// ---------- phase review ----------
+function phaseStats(rec, today) {
+  const until = rec.status === 'completed' && rec.end ? rec.end : today;
+  const days = [];
+  for (let d = rec.start; d <= until; d = addDays(d, 1)) days.push(d);
+  const avg = xs => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+  const rows = ALL_SCALES.map(([k, label]) => {
+    const pts = days.map(d => ({ d, v: dayScore(d, k), dose: dayInfo(d).total > EPS }));
+    const vals = sel => avg(pts.filter(sel).map(p => p.v).filter(v => v !== null));
+    const first7 = new Set(days.slice(0, 7)), last7 = new Set(days.slice(-7));
+    return { k, label, pts, first: vals(p => first7.has(p.d)), last: vals(p => last7.has(p.d)), dose: vals(p => p.dose), skip: vals(p => !p.dose) };
+  });
+  const checked = days.filter(d => scored(trackDay(d).morning) || scored(trackDay(d).midday) || scored(trackDay(d).evening)).length;
+  return { days, rows, sos: sosCount(rec, today), checked };
+}
+function sparkHtml(pts) {
+  const W = 300, H = 40, P = 5, n = pts.length;
+  if (!pts.some(p => p.v !== null)) return '<div class="entry">No scores yet.</div>';
+  const x = i => n === 1 ? W / 2 : P + i * (W - 2 * P) / (n - 1), y = v => P + (10 - v) * (H - 2 * P) / 10;
+  let g = `<line x1="${P}" x2="${W - P}" y1="${y(0)}" y2="${y(0)}" stroke="var(--grid)"/><line x1="${P}" x2="${W - P}" y1="${y(10)}" y2="${y(10)}" stroke="var(--grid)"/>`;
+  let seg = '', pen = false;
+  pts.forEach((p, i) => { if (p.v === null) { pen = false; return; } seg += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`; pen = true; });
+  g += `<path d="${seg}" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>`;
+  pts.forEach((p, i) => { if (p.v !== null) g += p.dose ? `<circle cx="${x(i)}" cy="${y(p.v)}" r="3" fill="var(--accent)"/>` : `<circle cx="${x(i)}" cy="${y(p.v)}" r="3" fill="var(--card)" stroke="var(--warn)" stroke-width="1.6"/>`; });
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily scores">${g}</svg>`;
+}
+function reviewHtml(rec, today) {
+  const st = phaseStats(rec, today), status = statusOf(rec, today), f = v => v === null ? '–' : v.toFixed(1);
+  const end = rec.status === 'completed' ? rec.end : phaseEnd(rec);
+  const live = rec.status !== 'completed' && rec.start <= today && rec === recordOn(today);
+  const ch = live ? nextChoice(rec) : null;
+  const defStart = (() => { const e = phaseEnd(rec); return e && e >= today ? addDays(e, 1) : today; })();
+  const warn = [];
+  if (st.sos > 1) warn.push({ cls: 'warn', t: `${st.sos} SOS doses in this phase: hold recommended, don't advance.` });
+  if (twoHolds(rec)) warn.push({ cls: 'bad', t: 'Two holds in a row on this phase: contact your prescriber.' });
+  if (rec.kind === 'main' && rec.id === '4') warn.push({ cls: 'info', t: 'Prescriber check-in before going below every other day.' });
+  const stopOk = rec.kind === 'main' && (rec.id === '6' || rec.id === '7');
+  return `<div class="sheet-title">Review: ${esc(rec.name)}</div>
+    <div class="sheet-sub">${fmt(rec.start)} to ${end ? fmt(end) : 'no end date'}${status === 'held' ? ' · held' : ''} · ${st.days.length} day${st.days.length === 1 ? '' : 's'} so far</div>
+    ${warn.map(noteHtml).join('')}
+    <div class="tiles4" style="margin:12px 0 4px">
+      <div class="kpi"><b>${st.sos}</b><span>SOS doses</span></div>
+      <div class="kpi"><b>${st.checked}<small> of ${st.days.length}</small></b><span>Days with a check-in</span></div>
+    </div>
+    <div class="label section-label" style="margin-top:14px">Scores across the phase</div>
+    <div class="legend"><span><i style="background:var(--accent);border-radius:50%"></i>dose day</span><span><i style="border:1.6px solid var(--warn);border-radius:50%"></i>skip day</span></div>
+    ${st.rows.map(r => `<div class="srow"><div class="tlab"><span>${esc(r.label)}</span><b>${f(r.last)}</b></div>${sparkHtml(r.pts)}</div>`).join('')}
+    <div class="label section-label" style="margin-top:14px">Averages</div>
+    <div class="tblwrap"><table class="wk rv"><tr><th></th><th>1st week</th><th>Last week</th><th>Dose days</th><th>Skip days</th></tr>
+      ${st.rows.map(r => `<tr><td>${esc(r.label)}</td><td>${f(r.first)}</td><td>${f(r.last)}</td><td>${f(r.dose)}</td><td>${f(r.skip)}</td></tr>`).join('')}</table></div>
+    <p class="entry">Scores are the day's average of the check-ins (0 = none, 10 = worst; sleep: 10 = best). A skip day is a day with no dose taken.</p>
+    ${rec.decisions.length ? `<div class="label section-label" style="margin-top:14px">Decisions</div>${rec.decisions.map(dc => `<div class="entry">${fmt(dc.date)}: <b style="color:var(--text)">${ACTION_NAME[dc.action] || dc.action}</b>${dc.note ? ` · “${esc(dc.note)}”` : ''}</div>`).join('')}` : ''}
+    ${live ? `
+      <label class="f">Note for this decision (optional)<textarea id="rv-note" rows="2" placeholder="How it went, why you chose this"></textarea></label>
+      ${rec.kind === 'monitor' ? `<button class="primary" data-rv="finish">Save review</button>` : `
+        ${ch ? `<label class="f">Start date for the next step<input id="rv-start" type="date" value="${defStart}" min="${today}"></label>
+          <button class="primary" data-rv="${ch.primary.half ? 'half' : 'next'}">Start ${esc(ch.primary.name)}${ch.primary.half ? ' (half step)' : ''}</button>
+          ${ch.alt ? `<button class="linkbtn" data-rv="next" style="display:block;margin:10px auto 0">Start ${esc(ch.alt.name)} instead</button>` : ''}` : ''}
+        <div class="rv-holds"><button class="secondary" data-rv="hold14">Hold 14 more days</button><button class="secondary" data-rv="travel">Hold for travel (no end date)</button></div>
+        ${stopOk ? `<button class="secondary wide" data-rv="stop" style="margin-top:10px">Stop</button>` : ''}`}` : ''}`;
+}
+function openReview(rec) {
+  const today = logicalToday();
+  const sh = makeSheet('');
+  const draw = () => {
+    if (!sh.open) return;
+    sh.set(reviewHtml(rec, today));
+    sh.el.querySelectorAll('[data-rv]').forEach(b => b.onclick = async () => {
+      const action = b.dataset.rv, note = (sh.el.querySelector('#rv-note') || {}).value || '';
+      const start = (sh.el.querySelector('#rv-start') || {}).value || today;
+      const ch = nextChoice(rec), target = action === 'half' ? ch.primary : action === 'next' ? (ch.primary.half ? ch.alt : ch.primary) : null;
+      const lines = [];
+      if (target && target.earliest && start < target.earliest) lines.push(`Earliest start for ${target.name} is ${fmt(target.earliest)}.`);
+      if ((action === 'next' || action === 'half') && sosCount(rec, today) > 1) lines.push(`${sosCount(rec, today)} SOS doses in this phase: hold recommended, don't advance.`);
+      if (HOLD_ACTIONS.includes(action) && rec.decisions.length && HOLD_ACTIONS.includes(rec.decisions[rec.decisions.length - 1].action)) lines.push('This would be two holds in a row: contact your prescriber.');
+      if ((action === 'next' || action === 'half' || action === 'stop') && start < today) lines.push('The start date is in the past.');
+      const title = { next: `Start ${target && target.name} on ${fmt(start)}?`, half: `Start ${target && target.name} on ${fmt(start)}?`, hold14: `Hold ${rec.name} 14 more days?`, travel: `Hold ${rec.name} for travel?`, stop: `Stop on ${fmt(start)}?`, finish: 'Save this review?' }[action];
+      const sub = { hold14: 'The current pattern keeps repeating. A review comes back at the end.', travel: 'The current pattern keeps repeating with no end date. Open the review when you are back.', stop: 'Status becomes "Off · monitoring". The daily symptom check-in stays on for 28 days, with a review at the end.' }[action] || '';
+      if (!await askConfirm({ title, sub, lines, ok: 'Confirm' })) return;
+      sh.close();
+      decide(rec, action, { note, start });
+    });
+  };
+  draw();
+  return sh;
+}
+
+// ---------- data flags (history corrections are flags; entries are never changed) ----------
+const FLAG_SEEDS = [
+  ['2026-11-20-dup', '2026-11-20', 'Possible duplicate: two 0.25 entries 8 seconds apart', 'dup',
+    es => { const q = es.filter(e => Math.abs(e.dose - 0.25) < EPS).sort((a, b) => a.at.localeCompare(b.at)); for (let i = 1; i < q.length; i++) if (Math.abs(new Date(q[i].at) - new Date(q[i - 1].at)) <= 60000) return [q[i - 1].id, q[i].id]; return []; }],
+  ['2026-11-28-total', '2026-11-28', 'Day total 0.5, above plan ceiling', 'total', es => es.filter(e => e.dose > 0).map(e => e.id)],
+  // Text from the entry itself, so no medication name is written in this (public) code.
+  ['2026-10-09-othermed', '2026-10-09', es => `Other medication logged as a 0.25 dose${(es.find(e => Math.abs(e.dose - 0.25) < EPS && e.note) || {}).note ? ` ("${es.find(e => Math.abs(e.dose - 0.25) < EPS && e.note).note}")` : ''}`, 'othermed', es => es.filter(e => Math.abs(e.dose - 0.25) < EPS).map(e => e.id)],
+  ['2026-10-12-reason', '2026-10-12', 'Reason tag may be wrong', 'reason', es => es.filter(e => e.dose > 0).map(e => e.id)],
+  ['2026-10-26-reason', '2026-10-26', 'Reason tag may be wrong', 'reason', es => es.filter(e => e.dose > 0).map(e => e.id)],
+];
+function seedFlags(s) {
+  if (!s.flags || typeof s.flags !== 'object') s.flags = {};
+  FLAG_SEEDS.forEach(([key, date, text, kind, pick]) => {
+    if (s.flags[key]) return;
+    const es = s.entries.filter(e => e.date === date), ids = pick(es);
+    if (ids.length) s.flags[key] = { date, text: typeof text === 'function' ? text(es) : text, kind, ids, status: 'open' };
+  });
+}
+const FLAG_STATUS = { open: 'Needs a decision', duplicate: 'Marked duplicate: the second entry is not counted', excluded: 'Excluded from totals', confirmed: 'Confirmed as logged' };
+let exCacheKey = null, exCache = new Set();
+// Entry ids left out of every total because of a flag decision.
+function excludedIds() {
+  const k = JSON.stringify(S.flags || {});
+  if (k !== exCacheKey) {
+    exCacheKey = k; exCache = new Set();
+    Object.values(S.flags || {}).forEach(f => { if (f.status === 'excluded') f.ids.forEach(i => exCache.add(i)); if (f.status === 'duplicate') f.ids.slice(1).forEach(i => exCache.add(i)); });
+  }
+  return exCache;
+}
+const isExcluded = e => excludedIds().has(e.id);
+const flagsOn = d => Object.entries(S.flags || {}).filter(([, f]) => f.date === d);
+function flagHtml([key, f]) {
+  const acts = f.status === 'open'
+    ? `${f.ids.length > 1 ? `<button data-flag="${key}" data-fa="duplicate">Mark duplicate</button>` : ''}<button data-flag="${key}" data-fa="excluded">Exclude from totals</button><button data-flag="${key}" data-fa="confirmed">Confirm</button>${f.kind === 'reason' ? `<button data-flag="${key}" data-fa="reason">Edit reason</button>` : ''}`
+    : `<button data-flag="${key}" data-fa="open">Undo decision</button>${f.kind === 'reason' ? `<button data-flag="${key}" data-fa="reason">Edit reason</button>` : ''}`;
+  return `<div class="flag ${f.status}"><div class="flag-t">⚑ ${short(f.date)}: ${esc(f.text)}</div><div class="entry">${FLAG_STATUS[f.status]}</div><div class="flag-actions">${acts}</div></div>`;
+}
+function bindFlags(root, after) {
+  root.querySelectorAll('[data-flag]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const f = S.flags[b.dataset.flag], a = b.dataset.fa;
+    if (!f) return;
+    if (a === 'reason') { openDay(f.date); return; }
+    const was = f.status;
+    f.status = a; f.decidedAt = a === 'open' ? null : new Date().toISOString();
+    save(); render(); if (after) after(); buzz(8);
+    showToast(a === 'open' ? 'Flag reopened' : FLAG_STATUS[a], () => { f.status = was; save(); render(); if (after) after(); });
+  });
+}
+
+// ---------- phase UI pieces ----------
+function phaseCardHtml(today) {
+  const pd = phaseDay(today); if (!pd) return '';
+  const r = pd.rec, st = statusOf(r, today);
+  if (r.kind === 'monitor') return `<div class="card"><div class="m-head"><div class="card-title">Off · monitoring</div><span class="ppill active">Day ${pd.day} of ${pd.N}</span></div>
+    <div class="entry">No doses. Keep the daily symptom check-in going; a review comes at the end of the 28 days.</div></div>`;
+  const prev = prevOf(r), a = avgOf(r);
+  const vsPrev = prev ? (avgOf(prev) - a) / avgOf(prev) : null, cum = (QUARTER - a) / QUARTER;
+  const end = dayInfo(today).entries.length ? today : addDays(today, -1), avg = n => windowTotal(end, n) / n; // today counts once logged
+  return `<div class="card phase-now">
+    <div class="m-head"><div class="card-title">${esc(r.name)}</div><span class="ppill ${st}">${STATUS_LABEL[st]}${r.travel ? ' · travel' : ''}</span></div>
+    <div class="entry">Day ${pd.day}${pd.N ? ' of ' + pd.N : ''} · ${pd.dose ? 'quarter tablet today' : 'skip day today'}${nextDoseAfter(today) ? ` · next dose ${fmt(nextDoseAfter(today))}` : ''}</div>
+    <div class="tiles4" style="margin:12px 0 4px">
+      <div class="kpi"><b>${num(a)}<small> mg/day</small></b><span>Phase average</span></div>
+      <div class="kpi"><b>${vsPrev === null ? '–' : vsPrev < EPS ? '0%' : '−' + pct(vsPrev)}</b><span>vs previous phase</span></div>
+      <div class="kpi"><b>${cum < EPS ? '0%' : '−' + pct(cum)}</b><span>From 0.125 a day</span></div>
+      <div class="kpi"><b>${r.maxGap === 0 ? 'None' : r.maxGap + '<small> day' + (r.maxGap > 1 ? 's' : '') + '</small>'}</b><span>Longest allowed gap</span></div>
+    </div>
+    <div class="avgs"><span>Your average</span>${[7, 14, 28].map(n => `<span><b>${num(avg(n))}</b> mg/day · ${n} d<small>${num(windowTotal(end, n))} mg</small></span>`).join('')}</div>
+    <button class="linkbtn" id="open-review" style="margin-top:8px">Open phase review</button>
+  </div>`;
+}
+function phaseRecordCard(p, today, proj) {
+  const st = statusOf(p, today), prev = prevOf(p), a = avgOf(p);
+  const vsPrev = prev ? (avgOf(prev) - a) / avgOf(prev) : null, cum = (QUARTER - a) / QUARTER;
+  const end = p.status === 'completed' ? p.end : phaseEnd(p);
+  const when = p.start
+    ? `${st === 'scheduled' ? 'Starts' : 'Started'} ${fmt(p.start)}${p.kind === 'monitor' ? '' : end ? ` · ${st === 'completed' ? 'ended' : 'ends'} ${fmt(end)}` : ' · held for travel, no end date'}`
+    : `Earliest ${fmt((proj[p.id] || {}).date || p.earliest)}${(proj[p.id] || {}).shifted ? ` (table: ${short(p.earliest)})` : ''}`;
+  return `<div class="card pcard phase ${st}">
+    <div class="m-head"><div class="card-title">${esc(p.name)}</div><span class="ppill ${st}">${STATUS_LABEL[st]}</span></div>
+    <div class="entry">${p.kind === 'monitor' ? 'No doses · daily symptom check-in for 28 days' : `${num(a)} mg/day${vsPrev !== null ? ` · −${pct(vsPrev)} vs previous` : ''} · −${pct(cum)} from 0.125 · ${phaseLen(p)} days · longest gap ${gapName(p.maxGap)}`}</div>
+    <div class="entry">${when}</div>
+    ${p.kind === 'monitor' ? '' : chainHtml(cycleChips(p))}
+    ${p.decisions.map(dc => `<div class="pnote">${fmt(dc.date)}: ${ACTION_NAME[dc.action] || dc.action}${dc.note ? ` · “${esc(dc.note)}”` : ''}</div>`).join('')}
+    ${p.start && p.start <= today ? `<button class="linkbtn" data-review="${S.phases.indexOf(p)}" style="margin-top:8px">Review</button>` : ''}
+  </div>`;
+}
+
 const INTERVAL_STEPS = [2, 3, 4, 7, 0]; // 0 = none
 const intervalName = n => n === 0 ? 'none (medication-free)' : n === 2 ? 'every other day' : n === 7 ? 'weekly' : `every ${n}${n === 3 ? 'rd' : 'th'} day`;
 
@@ -523,6 +1036,11 @@ function migrate(s) {
     }
     st.rulesVersion = 3;
   }
+  // Phase plan (Dec 11, 2026): seeded once. History entries are never changed; corrections are flags.
+  if (!Array.isArray(s.phases)) s.phases = seedPhases();
+  seedFlags(s);
+  if (!s.tracker || typeof s.tracker !== 'object') s.tracker = {};
+  if (st.rulesVersion < 4) st.rulesVersion = 4;
   if (!s.checkins || typeof s.checkins !== 'object') s.checkins = {};
   if (!s.symptoms || typeof s.symptoms !== 'object') s.symptoms = {};
   if (!s.skipped || typeof s.skipped !== 'object') s.skipped = {};
@@ -530,10 +1048,14 @@ function migrate(s) {
 }
 function load() {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && Array.isArray(s.entries)) return migrate(s);
+    const raw = localStorage.getItem(KEY), s = JSON.parse(raw);
+    if (s && Array.isArray(s.entries)) {
+      // Keep an untouched copy of the data as it was before the phase plan arrived.
+      if (!Array.isArray(s.phases)) { try { if (!localStorage.getItem(KEY + '.before-phases')) localStorage.setItem(KEY + '.before-phases', raw); } catch (e) {} }
+      return migrate(s);
+    }
   } catch (e) {}
-  return { entries: [], checkins: {}, symptoms: {}, skipped: {}, settings: { medName: 'My medicine', startDate: null, intervals: [], lastBackup: null, rulesVersion: 3 } };
+  return { entries: [], checkins: {}, symptoms: {}, skipped: {}, tracker: {}, flags: {}, phases: seedPhases(), settings: { medName: 'My medicine', startDate: null, intervals: [], lastBackup: null, rulesVersion: 4 } };
 }
 let S = load();
 function save() {
@@ -556,10 +1078,10 @@ const mg = n => `${+n.toFixed(4)} mg`;
 
 // ---------- derived data ----------
 function dayInfo(date) {
-  const es = S.entries.filter(e => e.date === date);
-  const total = es.reduce((a, e) => a + e.dose, 0);
-  return { entries: es, total, sleep: es.some(e => e.reason === 'sleep'),
-    tremor: es.some(e => e.reason === 'tremor'), type: dayType(total) };
+  const es = S.entries.filter(e => e.date === date), counted = es.filter(e => !isExcluded(e));
+  const total = counted.reduce((a, e) => a + e.dose, 0);
+  return { entries: es, total, sleep: counted.some(e => e.reason === 'sleep'),
+    tremor: counted.some(e => e.reason === 'tremor'), type: dayType(total) };
 }
 // Spec 1: off 0, bridge 0.125, high 0.25 to 0.375, very high above 0.375 (0.5 or more).
 function dayType(t) { return t > 0.375 + EPS ? 'vhigh' : t >= 0.25 - EPS ? 'high' : t > EPS ? 'bridge' : 'off'; }
@@ -571,13 +1093,13 @@ const doseLegend = (extra = '') => `<div class="legend">${DOSE_STEPS.map(([k, l]
 function intervalOn(date) {
   let every = 2;
   for (const iv of [...S.settings.intervals].sort((a, b) => a.from.localeCompare(b.from)))
-    if (iv.from <= date) every = iv.every;
+    if (iv.from <= date && !iv.auto) every = iv.every; // planned steps (auto: true) never take effect
   return every;
 }
 // Steps: the current one and the planned ones after it (auto: true). A planned step starts on its date by itself;
 // "Hold" pushes every planned step back a week. High days never change the step.
 function stepPlan(today) {
-  const ivs = [...S.settings.intervals].sort((a, b) => a.from.localeCompare(b.from));
+  const ivs = [...S.settings.intervals].filter(i => !i.auto).sort((a, b) => a.from.localeCompare(b.from));
   const past = ivs.filter(i => i.from <= today), cur = past[past.length - 1];
   const from = cur ? cur.from : S.settings.startDate;
   return { every: intervalOn(today), from, held: from ? diffDays(from, today) : 0, upcoming: ivs.filter(i => i.from > today) };
@@ -621,6 +1143,7 @@ function tremorDaysIn(endDate, days) {
 
 // Another medication yesterday is not counted in totals; the owner decides: off day or 0.125.
 function planFor(date) {
+  if (phaseEra(date)) return phasePlan(date);
   const p = planCore(date);
   const other = dayInfo(addDays(date, -1)).entries.filter(e => e.reason === 'othermed');
   if (p && p.kind === 'due' && other.length) {
@@ -677,6 +1200,7 @@ function sleepDaysIn(endDate, days, extraDate) {
 
 // Hard-limit checks (spec 5) for a date if `extra` dose with `reason` were added. Warns, never blocks.
 function checks(date, extra = 0, reason = null) {
+  if (phaseEra(date)) return phaseChecks(date, extra, reason);
   const cur = dayInfo(date);
   const total = cur.total + extra;
   const sleep = cur.sleep || reason === 'sleep';
@@ -885,21 +1409,22 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
 const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 function renderPlan() {
   const today = logicalToday(), p = planFor(today), every = intervalOn(today);
-  const cyc = currentCycle(today);
+  const cyc = Array.isArray(S.phases) ? null : currentCycle(today);
   const H = cap => ({ dose: 0.25, reason: 'sos', cap }), OFF = { dose: 0 }, B = { dose: 0.125 };
   const card = (title, when, chips, notes = []) => `<div class="card pcard"><div class="card-title">${title}</div>${when ? `<div class="entry">${when}</div>` : ''}${chainHtml(chips)}${notes.map(t => `<div class="pnote">${esc(t)}</div>`).join('')}</div>`;
   const pe = every || 7; // pattern examples at "none" use weekly spacing
   const off1 = Math.max(2, pe - 1), off2 = Math.max(3, pe - 1);
   const rule =(t, w) => `<div class="rule"><span class="ic ${w ? 'w' : ''}">!</span><span>${t}</span></div>`;
   const headline = p.kind === 'due' ? (p.head.includes(' or ') ? '0.125 or off today' : '0.125 today') : p.kind === 'off' ? 'Off day today' : `Plan starts ${fmt(S.settings.startDate)}`;
-  $('#app').innerHTML = `
-  <section class="card now">
+  const phased = Array.isArray(S.phases);
+  const legacy = `
+  ${phased ? '' : `<section class="card now">
     <div class="label">Where you are now</div>
     <div class="card-title" style="margin-top:4px">${headline}</div>
     <div class="entry">${esc(p.text)}</div>
     ${cyc ? chainHtml(cyc) : ''}
     ${doseLegend('<span><i style="border:1.5px dashed var(--muted)"></i>planned</span>')}
-  </section>
+  </section>`}
   <div class="card">
     <div class="card-title">Key idea</div>
     <div class="keyrow">${chipHtml({ dose: 0.25 })}<span><b>0.25 = SOS.</b> Only for genuinely acute stress.</span></div>
@@ -941,7 +1466,47 @@ function renderPlan() {
     ${rule('Tremor, tingling or twitching keeps returning on off days (2 or more in 30 days).', 1)}
   </div>
   <p class="entry" style="text-align:center;margin:18px 8px 6px">These chains are produced by the same rules the app uses, so they always match what Today tells you.</p>`;
+  $('#app').innerHTML = phased ? `${phasesSectionHtml(today, rule)}
+    <details class="more legacy"><summary>Earlier rules (before Dec 11, kept for reference)</summary>${legacy}</details>` : legacy;
   bindSteps(today);
+  document.querySelectorAll('[data-review]').forEach(b => b.onclick = () => openReview(S.phases[+b.dataset.review]));
+}
+
+function phasesSectionHtml(today, rule) {
+  const proj = projectedStarts(today), cur = recordOn(today), pe = phaseEra(today);
+  const p = pe ? phasePlan(today) : null;
+  const halfs = Object.entries(HALF_STEPS).filter(([, h]) => !S.phases.some(x => x.id === h[0]));
+  const nameOf = id => (S.phases.find(x => x.kind === 'main' && x.id === id) || {}).name || id;
+  return `
+  <section class="card now">
+    <div class="label">Where you are now</div>
+    <div class="card-title" style="margin-top:4px">${p ? (p.kind === 'due' ? 'Quarter tablet today' : esc(p.head) + ' today') : `Stabilization starts ${fmt(PHASES_FROM)}`}</div>
+    <div class="entry">${p ? esc(p.text) : 'A quarter tablet (0.125 mg) every day for 14 days.'}</div>
+    ${p ? chainHtml(phaseChain(today)) : ''}
+    ${doseLegend('<span><i style="border:1.5px dashed var(--muted)"></i>planned</span>')}
+    ${cur && pe ? `<button class="secondary wide" data-review="${S.phases.indexOf(cur)}" style="margin-top:12px">Open review: ${esc(cur.name)}</button>` : ''}
+  </section>
+  <div class="section-h">Phases</div>
+  <div class="pnote" style="margin:-4px 4px 10px">Every dose is a quarter tablet (0.125 mg). Nothing advances on its own: when a phase ends, its pattern repeats until you review it and choose. Dates are the earliest possible starts.</div>
+  ${S.phases.map(ph => phaseRecordCard(ph, today, proj)).join('')}
+  ${halfs.length ? `<details class="more"><summary>Half steps (offered after a hold)</summary>
+    ${halfs.map(([from, h]) => { const t = mkPhase([h[0], h[1], h[2], h[3], h[4], h[5], null], 'half'); return `<div class="card pcard phase proposed"><div class="m-head"><div class="card-title">${h[1]}</div><span class="ppill proposed">Only after a hold</span></div>
+      <div class="entry">Between ${esc(nameOf(from))} and ${esc(nameOf(String(+from + 1)))} · ${num(avgOf(t))} mg/day · ${h[4]} days · longest gap ${gapName(h[5])}</div>${chainHtml(cycleChips(t))}</div>`; }).join('')}
+    <p class="entry">After one completed half step, the next phase is the normal next phase. Phase 3 to 4 and Phase 4 to 5 have no half step.</p></details>` : ''}
+  <div class="section-h">SOS and missed doses</div>
+  <div class="card">
+    ${rule('SOS is 0.25, replacing that day\'s quarter tablet. A quarter tablet and an SOS on the same day make 0.375: the app shows it and warns.')}
+    ${rule('An SOS on a skip day counts as that day\'s dose. Every dose, SOS included, counts in phase totals and averages.')}
+    ${rule('A missed dose can be logged late the same day only. Never double up.')}
+  </div>
+  <div class="section-h">Warnings (never blocking)</div>
+  <div class="card">
+    ${rule('Day total above 0.25.', 1)}
+    ${rule('Two dose-free days in a row during Stabilization, Phases 1 to 4 and half steps H1 to H3.', 1)}
+    ${rule('Any gap longer than the phase\'s longest allowed gap.', 1)}
+    ${rule('More than 1 SOS in a phase: hold recommended, don\'t advance.', 1)}
+    ${rule('Two holds in a row on the same phase: contact your prescriber.', 1)}
+  </div>`;
 }
 
 function renderToday() {
@@ -957,10 +1522,11 @@ function renderToday() {
   const gaps = gapDays(today);
   const sym = symOf(today);
   const feel = S.checkins[today];
-  const cycle = currentCycle(today);
+  const pe = phaseEra(today);
+  const cycle = pe ? phaseChain(today) : currentCycle(today);
   const logged = info.entries.length > 0;
   const sp = stepPlan(today), nextStep = sp.upcoming[0];
-  const stepNote = nextStep && diffDays(today, nextStep.from) <= 2
+  const stepNote = pe ? null : nextStep && diffDays(today, nextStep.from) <= 2
     ? { cls: 'info', t: `${diffDays(today, nextStep.from) === 1 ? 'From tomorrow' : 'From ' + fmt(nextStep.from)}: ${intervalName(nextStep.every)}. Off days not feeling right? Hold a week on the Plan tab.` }
     : sp.held === 0 && sp.from !== S.settings.startDate ? { cls: 'info', t: `New step from today: ${intervalName(sp.every)}.` } : null;
   const choice = p.head.includes(' or ');
@@ -968,17 +1534,26 @@ function renderToday() {
   const pop = justSaved;
   let title, quick = '';
   if (logged) title = info.total > EPS ? `${num(info.total)} <small>mg logged</small>` : 'Off day';
+  else if (pe) title = p.kind === 'due' ? 'Quarter tablet <small>0.125 mg</small>' : esc(p.head);
   else if (p.kind === 'due') title = choice ? '0.125 <small>or off</small>' : `0.125 <small>mg today</small>`;
   else if (p.kind === 'off') title = 'Off day';
   else title = '—';
   if (!logged && p.kind === 'due')
     quick = `<div class="quick"><button class="btn-hero" id="q-take">I took 0.125</button>${choice ? `<button class="btn-hero ghost" id="q-off">Off today</button>` : ''}</div>`;
   else if (!logged && p.kind === 'off')
-    quick = `<div class="quick"><button class="btn-hero" id="q-off">Confirm off day</button></div>`;
+    quick = `<div class="quick"><button class="btn-hero" id="q-off">${!pe ? 'Confirm off day' : p.phase && p.phase.rec.kind === 'monitor' ? 'Confirm no dose today' : 'Confirm skip day'}</button></div>`;
+  const due = pe ? reviewDue(today) : null;
+  const preBanner = !pe && Array.isArray(S.phases) && diffDays(today, PHASES_FROM) >= 1 && diffDays(today, PHASES_FROM) <= 4
+    ? `<div class="milestone"><span><b>From ${diffDays(today, PHASES_FROM) === 1 ? 'tomorrow' : fmt(PHASES_FROM)}: Stabilization.</b> A quarter tablet (0.125 mg) every day for 14 days. On Dec 11, three symptom check-ins: before the dose, midday and evening.</span></div>` : '';
+  const ms = milestones(today).map((m, i) => `<div class="milestone"><span>${esc(m.t)}</span>${m.review ? `<button data-mreview="${i}">Review</button>` : ''}</div>`).join('');
+  const reviewCard = due ? `<div class="card review-due"><div class="card-title">Phase review: ${esc(due.name)}</div>
+    <div class="entry">${today > phaseEnd(due) ? `${esc(due.name)} ended ${fmt(phaseEnd(due))}. Its pattern keeps repeating (held) until you decide.` : `Today is the last day of ${esc(due.name)}.`} Nothing advances on its own.</div>
+    <button class="primary" id="review-now">Open review</button></div>` : '';
 
   $('#app').innerHTML = `
   ${backupDue ? `<div class="banner"><span>${lbAge === null ? 'No backup yet' : 'No backup in ' + lbAge + ' days'}</span><button id="bk-now">Back up</button></div>` : ''}
   ${catchUpHtml(gaps)}
+  ${preBanner}${ms}${reviewCard}
   <section class="hero ${heroCls}">
     <div class="eyebrow">${logged ? 'Logged today' : 'Plan for today'}</div>
     <h2>${title}</h2>
@@ -990,6 +1565,8 @@ function renderToday() {
     ${cycle ? chainHtml(cycle) : ''}
     ${rollingLine(today)}
   </section>
+  ${pe ? phaseCardHtml(today) : ''}
+  ${pe ? `<div class="card tracker" id="tracker">${trackerHtml(today)}</div>` : ''}
   <div class="card morning">
     <div class="m-head"><div class="card-title">What's going on this morning?</div><span>tap all that apply</span></div>
     <div class="reasons">${SYMPTOM_TAGS.map(t => `<button class="reason ${sym.tags.includes(t) ? 'sel' : ''}" data-tag="${esc(t)}" aria-pressed="${sym.tags.includes(t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TAG_ICON[t]}</svg><span>${esc(t)}</span></button>`).join('')}</div>
@@ -1022,6 +1599,12 @@ function renderToday() {
   if ($('#q-off')) $('#q-off').onclick = () => saveOff(today);
   if ($('#bk-now')) $('#bk-now').onclick = e => { e.preventDefault(); backup(); };
   if ($('#bk-line')) $('#bk-line').onclick = backup;
+  const tr = $('#tracker');
+  if (tr) { const redraw = () => { tr.innerHTML = trackerHtml(today); bindTracker(tr, today, redraw); }; bindTracker(tr, today, redraw); }
+  const cur = pe ? recordOn(today) : null;
+  if ($('#review-now')) $('#review-now').onclick = () => openReview(due);
+  if ($('#open-review') && cur) $('#open-review').onclick = () => openReview(cur);
+  document.querySelectorAll('[data-mreview]').forEach(b => b.onclick = () => cur && openReview(cur));
 }
 
 // ---------- catch-up for days with no entry ----------
@@ -1206,7 +1789,7 @@ function openLog(opts = {}) {
       <div class="chips">${Object.entries(PRESETS).map(([k, v]) => `<button class="chip-btn ${lg.key === k ? 'sel' : ''}" data-k="${k}"><b>${v.label}</b><span>${v.sub}</span></button>`).join('')}</div>
       ${p ? `
         ${p.amount ? `<label class="f">Amount (mg)<input id="lg-amt" type="number" inputmode="decimal" step="0.0625" min="0" value="${esc(lg.amount)}"></label>` : ''}
-        <label class="f">${p.name ? 'Medication name' : 'Note (optional)'}<input id="lg-note" value="${esc(lg.note)}" placeholder="${p.name ? 'e.g. Rize' : 'What happened?'}"></label>
+        <label class="f">${p.name ? 'Medication name' : 'Note (optional)'}<input id="lg-note" value="${esc(lg.note)}" placeholder="${p.name ? 'Name of the medication' : 'What happened?'}"></label>
         <details class="more" ${lg.more || lg.noSleep || lg.date !== today ? 'open' : ''}><summary>Different day, or change the reason</summary>
           <label class="f" style="display:flex;gap:10px;align-items:center;color:var(--text)">
             <input id="lg-noslept" type="checkbox" style="width:22px;height:22px;margin:0" ${lg.noSleep ? 'checked' : ''}> Haven't slept yet (counts for the previous day)</label>
@@ -1253,6 +1836,10 @@ function openLog(opts = {}) {
 // ---------- day sheet: see, add, edit, delete ----------
 function planLabel(date) {
   const today = logicalToday();
+  if (phaseEra(date)) {
+    const pd = phaseDay(date); if (!pd) return '';
+    return pd.rec.kind === 'monitor' ? 'Plan: no dose (monitoring)' : `Plan: ${pd.dose ? 'quarter tablet' : 'skip day'} (${pd.rec.name}, day ${pd.day})`;
+  }
   if (date > today) {
     const pr = projection(today, diffDays(today, date) + 1);
     return date in pr ? (pr[date] ? 'Planned: 0.125 mg' : 'Planned: off day') : '';
@@ -1265,7 +1852,8 @@ function entryParts(e) {
   const dt = new Date(e.at);
   const t = e.reason === 'backfill' || isNaN(dt) ? '' : dt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   const reason = e.reason === 'backfill' ? 'Backfilled' : REASONS[e.reason] || e.reason;
-  if (e.dose > 0) return { main: mg(e.dose), sub: [reason, e.note, t && 'logged ' + t].filter(Boolean).join(' · ') };
+  const was = e.origReason ? `reason was: ${e.origReason === 'backfill' ? 'backfilled' : (REASONS[e.origReason] || e.origReason)}` : '';
+  if (e.dose > 0) return { main: mg(e.dose), sub: [reason, was, e.note, t && 'logged ' + t, isExcluded(e) && 'not counted (flag)'].filter(Boolean).join(' · ') };
   if (e.reason === 'othermed') return { main: e.note || 'Other medication', sub: 'Other medication, not counted' + (t ? ' · logged ' + t : '') };
   return { main: 'Off day confirmed', sub: t ? 'logged ' + t : '' };
 }
@@ -1286,6 +1874,7 @@ function openDay(startDate) {
     sh.set(`
       <div class="sheet-title">${fmt(date)}${date === today ? ' (today)' : ''}</div>
       <div class="sheet-sub">${future ? '' : total + (plan ? ' · ' : '')}${plan}</div>
+      ${flagsOn(date).map(flagHtml).join('')}
       ${info.entries.map(e => { const { main, sub } = entryParts(e); return `<button class="entry-line" data-edit="${e.id}"><span>${esc(main)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="chev-r">›</span></button>`; }).join('')}
       ${!info.entries.length && !future ? '<div class="empty">Nothing logged for this day.</div>' : ''}
       ${future ? '' : `
@@ -1293,6 +1882,8 @@ function openDay(startDate) {
         <div class="seg">${Object.entries(FEELINGS).map(([k, v]) => `<button class="feel ${k} ${fl === k ? 'sel' : ''}" data-dfeel="${k}">${FACE[k]}${v}</button>`).join('')}</div>
         ${tagButtons(date, 'data-dtag')}
         <input id="d-note" placeholder="Optional note for this day" value="${esc(symOf(date).note)}" style="margin-top:10px">
+        ${phaseEra(date) ? `<div class="label section-label">Symptom check-in</div><div class="entry">${esc(trackSummary(date)) || 'None yet.'}</div>
+          <button class="secondary wide" id="d-track" style="margin-top:8px">${trackSummary(date) ? 'Edit' : 'Add'} symptom check-in</button>` : ''}
         <div class="sheet-actions">
           <button class="primary" id="d-add">Add entry</button>
           ${info.entries.length ? '' : '<button class="secondary wide" id="d-off">Mark as off day</button>'}
@@ -1307,6 +1898,8 @@ function openDay(startDate) {
     const dn = sh.el.querySelector('#d-note'); if (dn) debouncedNote(dn, date);
     const add = sh.el.querySelector('#d-add'); if (add) add.onclick = () => { const d = date; sh.close(); openLog({ date: d }); };
     const off = sh.el.querySelector('#d-off'); if (off) off.onclick = () => { saveOff(date); draw(); };
+    const tk = sh.el.querySelector('#d-track'); if (tk) tk.onclick = () => openTracker(date);
+    bindFlags(sh.el, draw);
   };
   const drawEdit = id => {
     const e = S.entries.find(x => x.id === id);
@@ -1341,7 +1934,7 @@ function openDay(startDate) {
       if (!nd) return fail('Pick a date.');
       if (nd > ymd(new Date())) return fail('That date is in the future.');
       e.dose = dose; e.note = g('ed-note').value.trim(); e.date = nd;
-      if (!isOther) e.reason = g('ed-reason').value;
+      if (!isOther) { const nr = g('ed-reason').value; if (nr !== e.reason && !e.origReason) e.origReason = e.reason; e.reason = nr; }
       date = nd; sortEntries(); save(); render(); buzz(); showToast('Entry updated'); draw();
     };
   };
@@ -1395,16 +1988,24 @@ function renderHistory() {
       const info = dayInfo(d); total += info.total;
       const fl = S.checkins[d], sy = S.symptoms[d];
       const tagBits = (fl ? `<span class="feel-tag ${fl}">felt ${FEELINGS[fl].toLowerCase()}</span>` : '') + (sy ? sy.tags.map(t => `<span class="feel-tag">${esc(t)}</span>`).join('') : '');
+      const fl2 = flagsOn(d), tk = trackDay(d);
+      const flagBits = fl2.map(([, x]) => `<div class="flagtag ${x.status}">⚑ ${esc(x.text)}${x.status === 'open' ? '' : ' · ' + { duplicate: 'duplicate', excluded: 'excluded', confirmed: 'confirmed' }[x.status]}</div>`).join('')
+        + (SLOTS.some(([sl]) => tk[sl] && tk[sl].done) ? `<span class="feel-tag">check-in ✓</span>` : '');
       const gapText = !f || d < f ? 'before you started logging' : d === today ? 'nothing yet today' : S.skipped[d] ? 'skipped' : 'not logged · tap to fill in';
       rows += `<div class="day-row" data-day="${d}" role="button" tabindex="0"><div class="day-num"><b>${parse(d).getDate()}</b><span>${parse(d).toLocaleDateString(undefined, { weekday: 'short' })}</span></div>
-        <div class="day-body">${tagBits ? `<div class="tags-inline">${tagBits}</div>` : ''}${info.entries.map(entryHtml).join('') || `<span class="entry">${gapText}</span>`}${sy && sy.note ? `<div class="entry">“${esc(sy.note)}”</div>` : ''}</div>
+        <div class="day-body">${flagBits}${tagBits ? `<div class="tags-inline">${tagBits}</div>` : ''}${info.entries.map(entryHtml).join('') || `<span class="entry">${gapText}</span>`}${sy && sy.note ? `<div class="entry">“${esc(sy.note)}”</div>` : ''}</div>
         ${pillHtml(info.total, info.entries.length > 0, d)}</div>`;
     }
     if (rows && !histAll && wkShown >= 8) wkHidden++;
     else if (rows) { wkShown++; list += `<div class="wk-head"><b>Week of ${short(w)}</b><span>${num(total)} mg</span></div><div class="card" style="margin-top:0;padding:4px 16px">${rows}</div>`; }
   }
   if (wkHidden) list += `<button class="secondary wide" id="hist-more" style="margin-top:14px">Show ${wkHidden} older week${wkHidden > 1 ? 's' : ''}</button>`;
+  const flagList = Object.entries(S.flags || {}).sort((a, b) => a[1].date.localeCompare(b[1].date));
+  const openFlags = flagList.filter(([, x]) => x.status === 'open').length;
   $('#app').innerHTML = `
+    ${flagList.length ? `<details class="card fold" ${openFlags ? 'open' : ''}><summary class="card-title">Data flags${openFlags ? ` · ${openFlags} to review` : ''}</summary>
+      <div class="entry">Corrections are flags only: your entries stay exactly as logged. Totals follow what you decide here.</div>
+      ${flagList.map(flagHtml).join('')}</details>` : ''}
     <div class="card">
       <div class="card-title">Last 5 weeks</div>
       ${cal}
@@ -1413,6 +2014,7 @@ function renderHistory() {
     <button class="primary" id="copy-hist" style="margin-top:0">Copy log</button>
     ${list || '<p class="plan-text">Nothing logged yet.</p>'}`;
   $('#copy-hist').onclick = openCopy;
+  bindFlags($('#app'));
   if ($('#hist-more')) $('#hist-more').onclick = () => { histAll = true; renderHistory(); };
 }
 
@@ -1604,7 +2206,7 @@ function monthCheckHtml(today) {
 function taperCurve(today, win = 28, weeks = 0) {
   const f = firstLogged(); if (!f) return [];
   const end = dayInfo(today).entries.length ? today : addDays(today, -1);
-  const tot = new Map(); S.entries.forEach(e => tot.set(e.date, (tot.get(e.date) || 0) + e.dose));
+  const tot = new Map(); S.entries.forEach(e => { if (!isExcluded(e)) tot.set(e.date, (tot.get(e.date) || 0) + e.dose); });
   const from = weeks ? addDays(end, -7 * weeks + 1) : f;
   const pts = [];
   for (let d = addDays(f, win - 1); d <= end; d = addDays(d, 1)) {
@@ -1748,7 +2350,8 @@ function renderTrends() {
     <div class="kpi"><b>${roll ? num(roll.cur.total) : '0'}<small> mg</small></b><span>Last 7 days</span>${full ? `<small class="delta">${Math.abs(d7) < EPS ? 'same as' : (d7 < 0 ? '▼ ' : '▲ ') + num(Math.abs(d7))} vs 7 before</small>` : ''}</div>
     <div class="kpi"><b>${high28}</b><span>High days, last 28</span></div>
     <div class="kpi"><b>${lastHigh ? diffDays(lastHigh, today) : '–'}<small>${lastHigh ? ' days' : ''}</small></b><span>Since last 0.25+</span></div>
-    <button class="kpi tile-link" id="to-plan"><b style="font-size:17px">${stepName(every)}</b><span>Current step · day ${held + 1}</span><small class="delta">${upcoming.length ? `next: ${intervalName(upcoming[0].every)}, ${short(upcoming[0].from)} ›` : 'last step ›'}</small></button>
+    ${(pdT => pdT ? `<button class="kpi tile-link" id="to-plan"><b style="font-size:17px">${esc(pdT.rec.name)}</b><span>Day ${pdT.day}${pdT.N ? ' of ' + pdT.N : ''}</span><small class="delta">${pdT.rec.kind === 'monitor' ? 'no doses' : pdT.dose ? 'quarter tablet today' : 'skip day today'} ›</small></button>` : '')(phaseDay(today))}
+    ${phaseDay(today) ? '' : `<button class="kpi tile-link" id="to-plan"><b style="font-size:17px">${stepName(every)}</b><span>Current step · day ${held + 1}</span><small class="delta">${upcoming.length ? `next: ${intervalName(upcoming[0].every)}, ${short(upcoming[0].from)} ›` : 'last step ›'}</small></button>`}
   </div>
   ${allWeeks > 8 ? `<div class="sticky-range">${seg('data-rng', chartWeeks, [[8, '8 weeks'], [16, '16 weeks'], [0, 'All']])}</div>` : ''}
   <div class="card">
@@ -1810,12 +2413,21 @@ function renderSettings() {
   <div class="card"><div class="card-title">Plan settings</div>
     <label class="f">Name at the top <input id="s-name" value="${esc(st.medName)}"></label>
     <label class="f">Bridge start date <input id="s-start" type="date" value="${st.startDate}"></label>
-    <p class="entry">Steps: ${(() => { const sp = stepPlan(logicalToday()); return [`${intervalName(sp.every)} now`, ...sp.upcoming.map(i => `${intervalName(i.every)} from ${short(i.from)}`)].join(' → '); })()}. Changing the step here plans the next ones 14 days apart from today.</p>
+    <p class="entry">${Array.isArray(S.phases) ? 'Legacy steps (before Dec 11, read-only; planned steps never take effect)' : 'Steps'}: ${(() => { const sp = stepPlan(logicalToday()); return [`${intervalName(sp.every)} now`, ...sp.upcoming.map(i => `${intervalName(i.every)} from ${short(i.from)}`)].join(' → '); })()}. Changing the step here plans the next ones 14 days apart from today.</p>
     <label class="f">Current step
-      <select id="s-int">${INTERVAL_STEPS.map(n => `<option value="${n}" ${intervalOn(logicalToday()) === n ? 'selected' : ''}>${intervalName(n)}</option>`).join('')}</select></label>
+      <select id="s-int" ${Array.isArray(S.phases) ? 'disabled' : ''}>${INTERVAL_STEPS.map(n => `<option value="${n}" ${intervalOn(logicalToday()) === n ? 'selected' : ''}>${intervalName(n)}</option>`).join('')}</select></label>
     <button class="primary" id="s-save">Save settings</button>
   </div>
   <div class="card rules"><details><summary class="card-title" style="display:block">Plan rules (reference)</summary>
+    <p><b>Phase plan (from Dec 11, 2026)</b></p>
+    <ul>
+      <li>Every dose is a quarter tablet (0.125 mg). Today's plan follows the active phase's pattern, counted from the day it actually started.</li>
+      ${PHASE_TABLE.map(([, name, cycle, dd, len, gap, e]) => `<li><b>${name}:</b> ${cycle === 1 ? 'every day' : `days ${dd.join(', ')} of every ${cycle}`}, ${len} days, longest gap ${gapName(gap)}, earliest ${short(e)}.</li>`).join('')}
+      <li><b>Nothing advances on its own.</b> At the end of a phase its pattern repeats (held) until you choose on the review: start next phase, hold 14 more days, hold for travel, or stop (phases 6 and 7).</li>
+      <li><b>Half steps:</b> after a hold, the next start offers H1 to H4 instead of the next phase where one exists.</li>
+      <li><b>SOS:</b> 0.25 replacing that day's quarter tablet. Missed dose: log it late the same day only.</li>
+    </ul>
+    <p><b>Earlier rules (before Dec 11)</b></p>
     <p><b>Patterns</b></p>
     <ul>
       <li><b>Normal (every 3rd day):</b> 0.125 → 0 → 0 → 0.125 → 0 → 0 → 0.125</li>
@@ -1857,7 +2469,7 @@ function renderSettings() {
       st.startDate = start;
     }
     const every = +$('#s-int').value, today = logicalToday();
-    if (every !== intervalOn(today)) scheduleSteps(today < start ? start : today, every);
+    if (!Array.isArray(S.phases) && every !== intervalOn(today)) scheduleSteps(today < start ? start : today, every);
     save(); render(); showToast('Settings saved');
   };
   $('#wipe').onclick = async () => {
@@ -1917,7 +2529,10 @@ function logText(range = 'all') {
   const label = range === 'all' ? 'all days' : range === 'sum' ? 'summary only, last 28 days' : `last ${range} days`;
   const lines = [`DOSE LOG (${st.medName}), exported ${today}, ${label}`,
     `Plan start: ${st.startDate}. Current interval: ${intervalName(intervalOn(today))}.`,
-    `Interval history and planned steps: ${[...st.intervals].sort((a, b) => a.from.localeCompare(b.from)).map(i => `${i.from} ${intervalName(i.every)}${i.from > today ? ' (planned)' : ''}`).join('; ')}`,
+    ...(Array.isArray(S.phases) ? [`Phase plan from ${PHASES_FROM}: ${startedPhases().map(p => `${p.name} ${p.start}${p.end ? ' to ' + p.end : ''} (${statusOf(p, today)}${p.decisions.length ? '; ' + p.decisions.map(dc => `${dc.date} ${ACTION_NAME[dc.action] || dc.action}${dc.note ? ' "' + dc.note + '"' : ''}`).join(', ') : ''})`).join('; ')}.`,
+      ...(phaseEra(today) ? [`Today: ${phasePlan(today).head}. ${phasePlan(today).text}.`] : [])] : []),
+    ...(Object.keys(S.flags || {}).length ? [`Data flags: ${Object.values(S.flags).map(f => `${f.date} ${f.text} (${f.status})`).join('; ')}.`] : []),
+    `Interval history and planned steps (legacy): ${[...st.intervals].sort((a, b) => a.from.localeCompare(b.from)).map(i => `${i.from} ${intervalName(i.every)}${i.from > today ? ' (planned)' : ''}`).join('; ')}`,
     '', `SUMMARY (${from} to ${today}, ${nDays} days)`,
     `Total: ${num(total)} mg (bridge days ${num(bridge)}, high days ${num(high)}). About ${num(total / nDays * 7)} mg per 7 days.`,
     `Days dosed: ${dosed} of ${nDays}. High days: ${highDays} (SOS ${sosDays}, sleep exception ${sleepDays}). Very high days: ${vhighDays}.`,
@@ -1933,7 +2548,7 @@ function logText(range = 'all') {
       const es = i.entries.filter(e => e.dose > 0 || e.note).map(e => e.dose === 0 ? `note: "${e.note}"` :
         `${e.dose} ${REASONS[e.reason] || e.reason}${e.note ? ' "' + e.note + '"' : ''}${e.reason === 'backfill' ? '' : ' @' + new Date(e.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`);
       const none = !i.entries.length;
-      const extra = (S.checkins[d] ? ' | felt: ' + FEELINGS[S.checkins[d]] : '') + (sy && sy.tags.length ? ' | tags: ' + sy.tags.join(', ') : '') + (sy && sy.note ? ` | note: "${sy.note}"` : '');
+      const extra = (trackSummary(d) ? ' | symptoms: ' + trackSummary(d) : '') + (S.checkins[d] ? ' | felt: ' + FEELINGS[S.checkins[d]] : '') + (sy && sy.tags.length ? ' | tags: ' + sy.tags.join(', ') : '') + (sy && sy.note ? ` | note: "${sy.note}"` : '');
       lines.push(`${d} | ${none ? '-' : +i.total.toFixed(4)} | ${es.join('; ') || (i.entries.length ? 'off (confirmed)' : d === today ? 'not logged yet' : S.skipped[d] ? 'skipped' : 'not logged')}${extra}`);
     }
   }
@@ -1975,13 +2590,14 @@ async function copyLog(range = 'all') {
 function exportCsv() {
   const q = v => `"${String(v).replace(/"/g, '""')}"`, today = logicalToday();
   const first = S.entries.length ? S.entries[0].date : S.settings.startDate;
-  const rows = [['date', 'status', 'total_mg', 'doses_mg', 'reasons', 'entry_notes', 'felt', 'tags', 'day_note'].join(',')];
+  const rows = [['date', 'status', 'total_mg', 'doses_mg', 'reasons', 'entry_notes', 'felt', 'tags', 'day_note', 'plan', 'flags', 'symptom_checkins'].join(',')];
   for (let d = first; d <= today; d = addDays(d, 1)) {
     const i = dayInfo(d), sy = S.symptoms[d];
     const doses = i.entries.filter(e => e.dose > 0);
     const status = !i.entries.length ? (d === today ? 'not logged yet' : S.skipped[d] ? 'skipped' : 'not logged') : i.total > EPS ? 'dosed' : i.entries.some(e => e.reason === 'othermed') ? 'other medication only' : 'off';
     rows.push([d, status, i.entries.length ? +i.total.toFixed(4) : '', doses.map(e => e.dose).join(' + '), q(i.entries.map(e => REASONS[e.reason] || e.reason).join('; ')),
-      q(i.entries.map(e => e.note).filter(Boolean).join(' | ')), S.checkins[d] ? FEELINGS[S.checkins[d]] : '', q(sy ? sy.tags.join('; ') : ''), q(sy ? sy.note : '')].join(','));
+      q(i.entries.map(e => e.note).filter(Boolean).join(' | ')), S.checkins[d] ? FEELINGS[S.checkins[d]] : '', q(sy ? sy.tags.join('; ') : ''), q(sy ? sy.note : ''),
+      q(planLabel(d).replace(/^Plan: /, '')), q(flagsOn(d).map(([, f]) => `${f.text} (${f.status})`).join('; ')), q(trackSummary(d))].join(','));
   }
   shareOrDownload(`dose-log-${today}.csv`, rows.join('\n'), 'text/csv');
 }
